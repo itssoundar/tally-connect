@@ -8,11 +8,13 @@ Built in December 2026. Last updated 28 December 2026.
 
 | What | Link |
 |---|---|
-| Phone prototype, live | https://iamsoundar26.github.io/mobile-onboarding/ |
+| Start page | https://itssoundar.github.io/tally-connect/ |
+| Phone prototype | https://itssoundar.github.io/tally-connect/v13-phone-player/ |
+| Dashboard with made-up data | https://itssoundar.github.io/tally-connect/zane-live/dashboard.html?sample |
+| Phone prototype, first live link | https://iamsoundar26.github.io/mobile-onboarding/ |
 | Dashboard with your real data, only on Soundar's computer | http://127.0.0.1:8030/zane-live/dashboard.html |
-| Dashboard with made-up data, only on Soundar's computer | http://127.0.0.1:8030/zane-live/dashboard.html?sample |
 
-The last two need the local server to be running. See [Run it on a computer](#run-it-on-a-computer).
+The last one needs the local server to be running. See [Run it on a computer](#run-it-on-a-computer).
 
 ## Try these in the prototype
 
