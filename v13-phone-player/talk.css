@@ -1,0 +1,45 @@
+/* the options after the example, and Talk to Zane (phone only) */
+#ai .pmore{display:grid}
+#ai .pmore .link{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;font-size:14px;font-weight:600;color:var(--p);white-space:nowrap;border-radius:8px}
+#ai .pmore .link:hover{background:var(--acc)}#ai .pmore .link:active{transform:scale(.98)}
+#ai .pmore .link:focus-visible,#ztalk button:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+
+/* the connect screen on shorter phones: a smaller picture, so all the choices show without scrolling */
+@media(max-height:740px){#ai .obturn:has(.pmore) .obface{display:none}#ai .obturn:has(.pmore) .pinst{margin:0;padding:10px 12px 8px}#ai .obturn:has(.pmore) .pinst svg{max-height:92px}#ai .obturn:has(.pmore) .pinst figcaption{margin-top:2px}}
+
+#ztalk{position:fixed;inset:0;z-index:6500;display:flex;flex-direction:column;align-items:center;padding:12px 20px max(16px,calc(env(safe-area-inset-bottom) + 8px));background:radial-gradient(80% 45% at 50% 22%,#E2E5FB,#fff0),#fff;font-family:"Open Sans",system-ui,sans-serif;color:var(--fg);animation:tkin .25s ease}
+@keyframes tkin{from{opacity:0;transform:translateY(16px)}}
+#ztalk header{display:flex;align-items:center;justify-content:center;gap:8px;min-height:32px;font-size:13px;line-height:18px;color:var(--mut)}
+.tkf{position:relative;width:96px;height:96px;margin:16px 0 12px;display:grid;place-items:center;flex:none}.tkf .obface{position:static;width:84px;height:84px;margin:0;display:grid;place-items:center;z-index:1}.tkf .pal{width:84px;height:84px}
+.tkf>i{position:absolute;inset:0;border-radius:50%;background:var(--p);opacity:0}
+#ztalk[data-st=z] .tkf>i{animation:tkring 1.8s ease-out infinite}#ztalk[data-st=z] .tkf>i+i{animation-delay:.9s}@keyframes tkring{0%{transform:scale(.8);opacity:.16}100%{transform:scale(1.5);opacity:0}}
+.tkst{font-size:17px;line-height:24px;font-weight:700}#ztalk[data-st=ok] .tkst{color:#067A03}
+.tkl{flex:1;min-height:0;width:100%;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px;margin:16px 0 12px;padding:4px 0}.tkl::before{content:"";margin-top:auto}
+/* captions, not a chat: what is being said now is large, the line before it is small, older lines are gone */
+.tkl::after{content:"";margin-bottom:auto}
+.tkb{display:none;text-align:center;text-wrap:pretty}.tkb b{display:block;margin-bottom:2px;font-size:13px;line-height:18px;font-weight:600;color:var(--mut)}
+.tkb:nth-last-child(2){display:block;padding:0 16px 14px;font-size:15px;line-height:22px;color:var(--mut)}
+.tkb:last-child{display:block;padding:0 4px;font-size:22px;line-height:32px;font-weight:600;letter-spacing:-.01em;animation:tkin .25s ease}.tkb:last-child b{margin-bottom:6px;color:var(--p)}
+#ztalk footer{width:100%;display:grid;justify-items:center;gap:8px;flex:none}.tkc{display:flex;justify-content:center;gap:12px}
+.tkc button{display:grid;justify-items:center;align-content:center;gap:4px;width:96px;min-height:64px;border-radius:12px;font-size:13px;line-height:18px;font-weight:600;color:var(--p);background:var(--acc)}.tkc button.end{background:#CC1418;color:#fff}
+#ztalk footer .link{min-height:44px;padding:0 12px;font-size:14px;font-weight:600;color:var(--p)}
+@media(max-height:600px){.tkb:last-child{font-size:18px;line-height:26px}.tkf{width:64px;height:64px;margin:8px 0 6px}.tkf .obface,.tkf .pal{width:56px;height:56px}.tkl{margin:8px 0}}
+@media(prefers-reduced-motion:reduce){#ztalk,.tkb,#ztalk .tkf>i{animation:none!important}}
+
+/* the live call: consent first */
+.tkask{flex:1;min-height:0;overflow:auto;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;font-size:15px;line-height:22px}.tkask .tkst:focus{outline:none}
+.tkok{margin-top:12px;padding:12px 14px;border-radius:8px;background:var(--acc);font-size:13px;line-height:20px;color:#545454}
+#ztalk .tkgo .btn{width:100%;min-height:48px;border-radius:8px;font-size:15px}
+
+/* the bar at the bottom (phone): one pill. Examples and Questions are quiet, icon over label, no boxes. Talk is the only filled button. */
+@media(max-width:600px){
+#helprow[data-ph=true]{grid-template-columns:1fr 1fr;gap:4px;padding:6px;border:1px solid var(--line);border-radius:999px;box-shadow:0 6px 24px #1F24331F}
+#helprow[data-ph=true].h3{grid-template-columns:1fr 1fr auto}
+#helprow[data-ph=true] .hx,#helprow[data-ph=true] .hq{flex-direction:column;gap:2px;min-height:52px;padding:0 4px;border:0;border-radius:999px;background:none;color:#545454;font-size:12px;line-height:16px;font-weight:600}
+#helprow[data-ph=true] .hx .ic,#helprow[data-ph=true] .hq .ic{width:20px;height:20px;color:inherit}
+#helprow[data-ph=true] .hx:hover,#helprow[data-ph=true] .hq:hover,#helprow[data-ph=true] .hx:active,#helprow[data-ph=true] .hq:active{background:var(--acc);color:var(--p)}
+#helprow .htalk{gap:10px;min-height:52px;padding:0 20px 0 6px;border-radius:999px;background:var(--p);color:#fff;font-size:15px;line-height:20px;font-weight:600;white-space:nowrap}
+#helprow .htalk .obface{position:static;flex:none;width:40px;height:40px;margin:0;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden}#helprow .htalk .pal{width:32px;height:32px}
+#helprow .htalk:hover,#helprow .htalk:active{background:var(--ph,#2B3D99)}#helprow .htalk:focus-visible{outline:2px solid var(--p);outline-offset:2px}}
+#helprow .htalk i{font-style:normal}
+@media(max-width:340px){#helprow .htalk i{display:none}#helprow .htalk{gap:8px;padding-right:14px;font-size:14px}#helprow .htalk .obface{width:36px;height:36px}}

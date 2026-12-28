@@ -1,0 +1,8 @@
+old/
+review/
+_*
+.DS_Store
+__pycache__/
+
+# holds the team code for live calls
+talk-config.js

@@ -1,0 +1,99 @@
+/* 24 Dec 2026, mobile brief, Priority 1. Only used on a phone (the classes only appear there). */
+.dmres.pres{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:64px;align-items:flex-start}
+.dmres.pres:hover{border-color:var(--p)}
+.dmres.pres:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+.dmres.pres .presgo{display:inline-flex;align-items:center;gap:2px;margin-top:6px;font-size:14px;line-height:20px;font-weight:600;color:var(--p)}
+.pwait{display:flex;align-items:flex-start;gap:12px;margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.pwait b{display:block;font-size:15px;line-height:22px;font-weight:600}.pwait small{display:block;font-size:13px;line-height:18px;color:var(--mut);word-break:break-all}
+.plf{margin-top:12px}.plf label{display:block;margin-bottom:6px;color:var(--mut)}
+.obo button[aria-pressed=true]{border-color:var(--p);background:var(--acc)}
+.pq{margin:16px 0 8px}
+#helpd .pressheet{padding:0;gap:12px}
+#helpd .hlp .dmsample{margin-right:6px}
+#helpd .pressheet *{position:static!important}   /* in the sheet nothing sticks: the bill scrolls with the rest */
+@media(max-width:374px){#helprow button{font-size:14px;gap:6px;padding:0 8px}#helprow button .ic{width:16px;height:16px}}
+
+/* ---------- Priorities 2 to 5 (phone only: every rule is inside the phone width or on phone-only classes) ---------- */
+.pben{margin:4px 0 8px;font-size:16px;line-height:24px;font-weight:600;color:var(--p)}
+.pprac{display:grid;gap:6px;margin:12px 0 4px;padding:14px;border:1px dashed var(--p);border-radius:12px;background:#F7F8FF}
+.pprac .dmsample{justify-self:start}.pprac b{font-size:15px;line-height:22px}.pprac small{font-size:14px;line-height:20px;color:var(--mut)}
+.pprac .btn{justify-self:start;margin-top:6px;min-height:44px}
+.pprac.done{display:flex;align-items:flex-start;gap:12px;border-style:solid;border-color:#B7E3C4;background:#F3FBF5}.pprac.done div{display:grid;gap:2px}
+.pback{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 4px;padding:8px 12px;border-radius:10px;background:var(--acc);font-size:14px;line-height:20px}.pback span{flex:1}
+#pjump{position:absolute;left:50%;top:-56px;transform:translateX(-50%);z-index:6;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#1F2433;color:#fff;font:600 14px/20px inherit;box-shadow:0 6px 18px #0003;cursor:pointer}
+#pjump[hidden]{display:none}
+.pahead{min-height:44px;padding:0 12px;gap:4px}
+#dmbar .dmbarb{align-items:center}
+.pstate{display:flex;align-items:flex-start;gap:12px;margin:12px 0;padding:12px 14px;border:1px solid #F1D39A;border-radius:10px;background:#FFF8EC}
+.pstate .ic{color:#B86E00;flex:none;margin-top:2px}.pstate.opened{border-color:#B7E3C4;background:#F3FBF5}.pstate.opened .ic{color:#1E8E3E}
+.pstate b{display:block;font-size:15px;line-height:22px}.pstate small{display:block;font-size:14px;line-height:20px;color:var(--mut)}.pstate .btn{margin-top:10px;min-height:44px}
+.prem{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}.prem p{display:flex;gap:8px;align-items:center;margin:0 0 8px;font-size:14px;line-height:20px}
+.prem.on{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px}.prem.on span{flex:1}
+.pprev{margin:8px 0;font-size:13px;line-height:18px;color:var(--mut)}.pprev summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+.pprev div{display:flex;flex-wrap:wrap;gap:4px 14px}
+@media(max-width:600px){
+  /* 13: every tap target at least 44 x 44 */
+  #ai header .iconb,#helpd .iconb,#ai header #progBtn{min-width:44px;min-height:44px}
+  #ai .obsaid .link,#ai .pback .link,#ai .prem .link,#ai .pprev .link,#dmbar .link{min-height:44px;display:inline-flex;align-items:center}
+  /* 10: a pressed state on every choice, about 100ms */
+  .obo button,#ai .btn,#helprow button,.acch,.dmres.pres,#pjump,#helpd .hlo button{transition:transform .1s ease,background-color .1s ease,filter .1s ease}
+  .obo button:active,.acch:active,.dmres.pres:active,#helprow button:active,#helpd .hlo button:active{transform:scale(.98);background:var(--acc)}
+  #ai .btn:active,#pjump:active{transform:scale(.98);filter:brightness(.94)}
+  /* 11: no animation longer than 400ms on the phone path */
+  .pal.hop{animation-duration:.4s}
+  /* 14: the mascot keeps still while a result is read */
+  body.pread .pal,body.pread .pal *{animation:none!important}
+  /* 19: no mic and no text box on a phone, so no voice commands to list */
+  #hands,.pop.more [data-a=sayList]{display:none!important}
+}
+/* 15: reduced motion: the tint stays, the movement goes */
+@media(prefers-reduced-motion:reduce){.obo button:active,.acch:active,.dmres.pres:active,#helprow button:active,#ai .btn:active,#pjump:active,#helpd .hlo button:active{transform:none}#helpd.sheet section{transition:none!important}}
+@media(max-width:600px){
+  #ai .btn{min-height:44px}
+  #dmbar [data-a=dmSkip]{min-width:44px;justify-content:center;padding:0 8px}
+  #ai.dmbusy #tin{padding-bottom:100vh}   /* 12: room below, so the running step can keep its place to the end */
+}
+@media(max-width:600px){#helpd .btn{min-height:44px}#ai .prem .link{min-width:44px;justify-content:center}}
+/* 24 Dec (later): no strip under the example on a phone */
+@media(max-width:600px){#ai #dmbar{display:none!important}.dmacc .acc.run .accb{cursor:pointer}}
+
+/* the install animation on "Send the setup link to your computer" */
+.pinst{margin:12px 0 14px;padding:12px 12px 10px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.pinst svg{display:block;width:100%;height:auto;max-height:132px}
+.pinst .pa-dev{fill:#fff;stroke:#1F2433;stroke-width:2}.pinst .pa-scr{fill:#F3F4F8}
+.pinst .pa-stand{fill:none;stroke:#1F2433;stroke-width:2;stroke-linecap:round}
+.pinst .pa-link0 rect,.pinst .pa-fly rect{fill:var(--p)}.pinst .pa-link0 path,.pinst .pa-fly path{stroke:#fff;stroke-width:2;stroke-linecap:round}
+.pinst .pa-no circle{fill:#fff;stroke:#B86E00;stroke-width:2}.pinst .pa-no path{stroke:#B86E00;stroke-width:2;stroke-linecap:round}
+.pinst .pa-line{fill:none;stroke:#C9D0F5;stroke-width:2;stroke-dasharray:4 5}
+.pinst .pa-tally{font:600 9px/1 "Open Sans",system-ui,sans-serif;fill:#5B6070}
+.pinst .pa-dl path{fill:none;stroke:var(--p);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.pinst .pa-track{fill:#E3E6F0}.pinst .pa-bar{fill:var(--p);transform-origin:214px 66px}
+.pinst .pa-ok circle{fill:#1E8E3E}.pinst .pa-ok path{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.pinst figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:6px;font-size:13px;line-height:18px;color:var(--mut)}
+.pinst figcaption span{display:grid}.pinst figcaption span:last-child{text-align:right}.pinst figcaption b{color:var(--fg);font-size:14px;line-height:20px;font-weight:600}
+/* one main thing moves at a time: the link travels, then the install fills, then the tick */
+.pinst .pa-fly{animation:pafly 4.2s ease-in-out 2 both}
+.pinst .pa-link0{animation:palink 4.2s ease-in-out 2 both}
+.pinst .pa-dl{animation:padl 4.2s ease-in-out 2 both}
+.pinst .pa-bar{animation:pabar 4.2s ease-in-out 2 both}
+.pinst .pa-ok{animation:paok 4.2s ease-in-out 2 both;transform-origin:246px 47px}
+@keyframes palink{0%,8%{opacity:1}14%,100%{opacity:0}}
+@keyframes pafly{0%,8%{opacity:0;transform:translateX(-50px)}12%{opacity:1;transform:translateX(-50px)}34%{opacity:1;transform:translateX(104px)}40%,100%{opacity:0;transform:translateX(104px)}}
+@keyframes padl{0%,38%{opacity:0}44%,70%{opacity:1}76%,100%{opacity:0}}
+@keyframes pabar{0%,42%{transform:scaleX(0)}72%,100%{transform:scaleX(1)}}
+@keyframes paok{0%,72%{opacity:0;transform:scale(.6)}80%,100%{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.pinst .pa-fly,.pinst .pa-link0,.pinst .pa-dl,.pinst .pa-bar,.pinst .pa-ok{animation:none}
+  .pinst .pa-fly,.pinst .pa-dl,.pinst .pa-link0{opacity:0}.pinst .pa-bar{transform:none}.pinst .pa-ok{opacity:1}}
+/* 28 Dec: on a real phone */
+@media(max-width:600px){
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#fff}
+  body{height:100dvh;background:#fff;overscroll-behavior:none}          /* follows the browser's address bar as it comes and goes */
+  #w-web input:not([type=checkbox]):not([type=radio]),#ai input:not([type=checkbox]):not([type=radio]),#ai textarea,#helpd input,select{font-size:16px!important}   /* smaller than 16px makes iPhones zoom in on tap */
+}
+/* the phone's width on a computer: a plain column */
+#pcol{position:fixed;inset:0;z-index:5500;display:flex;justify-content:center;background:#F3F4F9}
+#pcol iframe{width:390px;height:100%;border:0;background:#fff;box-shadow:0 0 0 1px #E6E8F2}
+@media(max-width:600px){
+  #ai #thread{overscroll-behavior:none;-webkit-mask-image:linear-gradient(to bottom,transparent calc(var(--hh,56px) - 4px),#000 calc(var(--hh,56px) + 2px),#000 calc(100% - 24px),transparent 100%)!important;mask-image:linear-gradient(to bottom,transparent calc(var(--hh,56px) - 4px),#000 calc(var(--hh,56px) + 2px),#000 calc(100% - 24px),transparent 100%)!important}   /* no bounce into empty space; text isn't faded under the header */
+}
+@media(max-width:600px){#ai.dmbusy>header::before{bottom:0;background:var(--bg)}}   /* the step's heading sits right under the header while an example plays: no fade over it */
