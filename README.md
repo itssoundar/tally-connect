@@ -2,7 +2,7 @@
 
 A phone prototype where a guide called **Zane** shows how AI Accountant works, then helps the visitor connect Tally. What visitors do, and what they ask Zane, is saved in a Google Sheet. A dashboard reads that sheet.
 
-Built in December 2026. Last updated 28 December 2026.
+Built in December 2026. Last updated 29 December 2026.
 
 ## Open it
 
@@ -11,8 +11,9 @@ Built in December 2026. Last updated 28 December 2026.
 | Start page | https://itssoundar.github.io/tally-connect/ |
 | Phone prototype | https://itssoundar.github.io/tally-connect/v13-phone-player/ |
 | Dashboard with made-up data | https://itssoundar.github.io/tally-connect/zane-live/dashboard.html?sample |
+| **Dashboard with real data, for sharing** | https://iamsoundar26.github.io/dashboard/ |
 | Phone prototype, first live link | https://iamsoundar26.github.io/mobile-onboarding/ |
-| Dashboard with your real data, only on Soundar's computer | http://127.0.0.1:8030/zane-live/dashboard.html |
+| Dashboard with real IDs and full questions, only on Soundar's computer | http://127.0.0.1:8030/zane-live/dashboard.html |
 
 The last one needs the local server to be running. See [Run it on a computer](#run-it-on-a-computer).
 
@@ -32,7 +33,8 @@ Phone prototype  →  Google script (Code.gs)  →  Gemini voice
 
 - The **Google script** lives inside the sheet. It keeps the Gemini key private, starts calls and saves rows.
 - The **public prototype** can only add known steps and start a short call. It can never read the sheet.
-- The **dashboard** reads the sheet with a team code that stays on one computer.
+- The **private dashboard** reads the sheet with a team code that stays on one computer.
+- The **public dashboard** has no code. The script gives it a cleaned copy to look at. See [The public dashboard](#the-public-dashboard).
 
 | Folder or file | What it is |
 |---|---|
@@ -76,7 +78,7 @@ The sheet now has five tabs: Dashboard, Questions, Calls, Visits and Answers.
 1. Click **Deploy > New deployment > Web app**.
 2. Set "Execute as" to **Me** and "Who has access" to **Anyone**.
 3. Deploy and copy the link that ends in `/exec`.
-4. Open that link. It should show `"version":4`.
+4. Open that link. It should show `"version":5`.
 
 ### 7. Connect the prototype and dashboard
 - **On your computer:** create `v13-phone-player/talk-config.js` with this line:
@@ -112,13 +114,39 @@ Play an example. A few seconds later, new rows should appear in the **Visits** t
 
 Visits, Calls and Questions also have their own pages, with search by ID and a CSV download. **Visits > Every step** shows the sheet's rows one by one. The dashboard refreshes every 2 minutes.
 
+## The public dashboard
+
+https://iamsoundar26.github.io/dashboard/ shows real numbers to anyone with the link. The script cleans them first:
+
+- **Shown:** visits, steps, times, examples, next steps, calls, question topics and whether Zane answered.
+- **Never sent:** contacts, the sheet's link, the team code and the Gemini key.
+- **IDs are scrambled,** so they don't match the ones in the sheet.
+- **Questions and answers are hidden** unless you turn them on.
+
+Change this in **Project Settings > Script properties**. No new deploy is needed.
+
+| Property | Value | What it does |
+|---|---|---|
+| `PUBLIC_QUESTIONS` | `on` | Shows the full questions and answers to everyone. Delete it before real customers use the prototype. |
+| `PUBLIC_DASHBOARD` | `off` | Stops sharing real numbers. The page shows made-up ones instead. |
+
+The page itself is `zane-live/dashboard.html` with the script's `/exec` link in it and no team code.
+
+**Two deployments are in use.** The prototype uses the first `/exec` link and the public dashboard uses a newer one. Don't archive either.
+
+## How times are shown
+
+- 60 seconds or more shows as minutes, and an hour or more as hours. The sheet and the CSV keep seconds.
+- **Last step at** is the last thing a visitor did. Closing the tab is shown apart, as **Tab closed after**, because a tab can stay open for hours without being used.
+- If a visit has no "Opened the page" row, the dashboard works the opening time out and says "About".
+
 ## Everyday jobs
 
 | To do this | Do this |
 |---|---|
 | Change what Zane says | Edit the **Answers** tab. The next call uses it. If an answer is blank, Zane says the team will be asked. |
 | Find what Zane couldn't answer | Dashboard > **Questions** > **Not answered** |
-| Clear test data | In Apps Script, run **resetData**. It empties Visits, Calls and Questions, and keeps Answers. |
+| Clear test data | Close any open prototype tabs. Then, in Apps Script, run **resetData**. It empties Visits, Calls and Questions, and keeps Answers. |
 | Switch off live voice for visitors | Add the script property `PUBLIC_VOICE` with the value `off` |
 | Change the Gemini key | Replace it in Script properties, then delete the old key in AI Studio |
 | Update the script | Paste the new `Code.gs`, run **setup**, then **Deploy > Manage deployments > pencil > New version**. Saving alone doesn't update the link. |
@@ -130,7 +158,7 @@ Visits, Calls and Questions also have their own pages, with search by ID and a C
 | The dashboard says "Not connected" | `talk-config.js` is missing or empty on this computer |
 | "Your sheet's script needs an update" | The new code was saved but not deployed. Deploy a **New version**. |
 | "The team code doesn't match" | The code in `talk-config.js` must be the same as `TEAM_CODE` |
-| No rows from the live page | Open the `/exec` link. If it doesn't show `"version":4`, deploy again. |
+| No rows from the live page | Open the `/exec` link. If it doesn't show `"version":5`, deploy again. |
 | Visitors hear a recorded call | The daily limit is used up, voice is off, or they are in Europe |
 | Times look hours apart | In the sheet, set **File > Settings > Time zone** to India |
 
@@ -140,7 +168,7 @@ Visits, Calls and Questions also have their own pages, with search by ID and a C
 - **Google may review what people say** on the free plan. The call screen tells visitors this. Move to the paid plan before real customers use it.
 - **Visitors in the EU, UK and Switzerland** get the recorded call, because the free plan can't be used for them.
 - **Never commit** the Gemini key, the team code or `talk-config.js`.
-- **Don't publish the dashboard with the team code.** Anyone could then read the sheet.
+- **Don't publish the dashboard with the team code.** Anyone could then read the sheet. The public one doesn't need it.
 
 ## Run it on a computer
 

@@ -3,7 +3,10 @@
    Project Settings > Script properties must have:  GEMINI_API_KEY  and  TEAM_CODE
    Two ways in:
    - this computer sends the team code: calls, visits and the dashboard.
-   - the public GitHub page sends no code: it can only add known visit steps and start a short call. It can never read the sheet.
+   - the public GitHub page sends no code: it can only add known visit steps and start a short call. It can never open the sheet.
+   - the public dashboard (action "public") sends no code: it gets a cleaned copy to look at. Every ID is scrambled, and what people asked is hidden.
+   To switch the public dashboard off: add a script property PUBLIC_DASHBOARD with the value off.
+   To show the questions and answers on it too: add PUBLIC_QUESTIONS with the value on. Anyone could then read them.
    To switch voice off on the public page: add a script property PUBLIC_VOICE with the value off. */
 var LIVE_MODEL = 'models/gemini-live-1';
 var SORT_MODEL = 'models/gemini-3.5-flash-lite';
@@ -163,7 +166,7 @@ function addRows(sh, rows) {
 }
 
 /* the public page asks this first: may it offer a live call right now? */
-function doGet() { var p = PropertiesService.getScriptProperties(); return out({ ok: true, msg: 'Zane is ready', version: 4, voice: p.getProperty('PUBLIC_VOICE') !== 'off' && used(p, 'USED') < CALLS_PER_DAY && used(p, 'USED_PUBLIC') < PUBLIC_CALLS_PER_DAY }); }
+function doGet() { var p = PropertiesService.getScriptProperties(); return out({ ok: true, msg: 'Zane is ready', version: 5, voice: p.getProperty('PUBLIC_VOICE') !== 'off' && used(p, 'USED') < CALLS_PER_DAY && used(p, 'USED_PUBLIC') < PUBLIC_CALLS_PER_DAY }); }
 /* counts for today. Google's daily limit resets on Pacific time, so the calls do too. */
 function today() { return Utilities.formatDate(new Date(), 'America/Los_Angeles', 'yyyy-MM-dd'); }
 function used(p, k) { var a = (p.getProperty(k) || '').split('|'); return a[0] === today() ? Number(a[1]) : 0; }
@@ -172,6 +175,7 @@ function count(p, k, n) { p.setProperty(k, today() + '|' + (used(p, k) + n)); }
 function doPost(e) {
   try {
     var b = JSON.parse(e.postData.contents), p = PropertiesService.getScriptProperties();
+    if (b.action === 'public') return out(publicReport(p));
     if (b.action === 'start' || b.action === 'visit' || b.action === 'report') {
       var team = !!p.getProperty('TEAM_CODE') && b.code === p.getProperty('TEAM_CODE');
       if (!team && (b.code || b.action === 'report')) return out({ ok: false, error: 'code' });   // a wrong code, or reading the sheet without one
@@ -241,14 +245,30 @@ function visit(b, p, team) {
 }
 
 /* for dashboard.html: the newest rows of each tab. The Contact column is left out. An empty Source is an older row from this computer. */
-function report() {
+function report(most) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var rows = function (name, cols, most) {
     var sh = ss.getSheetByName(name), n = sh ? sh.getLastRow() - 1 : 0; if (n < 1) return [];
     var take = Math.min(n, most);
     return sh.getRange(n - take + 2, 1, take, cols).getValues().map(function (r) { return r.map(function (v) { return v instanceof Date ? v.getTime() : v; }); });
   };
-  return { ok: true, sheet: ss.getUrl(), visits: rows('Visits', 8, 10000), calls: rows('Calls', 8, 2000).map(function (r) { r[6] = ''; return r; }), questions: rows('Questions', 8, 3000) };
+  return { ok: true, sheet: ss.getUrl(), visits: rows('Visits', 8, most || 10000), calls: rows('Calls', 8, 2000).map(function (r) { r[6] = ''; return r; }), questions: rows('Questions', 8, 3000) };
+}
+
+/* for the public dashboard. Only known words go out, never free text, contacts, the sheet's address or a real ID (a real call ID can be used to save). */
+function publicReport(p) {
+  if (p.getProperty('PUBLIC_DASHBOARD') === 'off') return { ok: false, error: 'off' };
+  var key = p.getProperty('TEAM_CODE'); if (!key) return { ok: false, error: 'off' };
+  var r = report(3000), words = p.getProperty('PUBLIC_QUESTIONS') === 'on', seen = {};
+  var id = function (v) {
+    v = String(v || ''); if (!/^[VZ][0-9a-f]{12}$/.test(v)) return '';
+    return seen[v] || (seen[v] = v.charAt(0) + Utilities.computeHmacSha256Signature('public ' + v, key).slice(0, 6).map(function (x) { return ('0' + (x & 255).toString(16)).slice(-2); }).join(''));
+  };
+  var one = function (v, list) { return list.indexOf(v) >= 0 ? v : ''; }, src = function (v) { return v === PUBLIC ? PUBLIC : TEAM; }, short = function (v) { return hide(String(v || '')).slice(0, 40); };
+  return { ok: true, words: words,
+    visits: r.visits.filter(function (x) { return id(x[1]) && STEPS.indexOf(x[2]) >= 0; }).map(function (x) { return [x[0], id(x[1]), x[2], one(x[3], DETAILS) || id(x[3]), one(x[4], EXAMPLES), Number(x[5]) || 0, /^\d{2,5} x \d{2,5}$/.test(x[6]) ? x[6] : '', src(x[7])]; }),
+    calls: r.calls.filter(function (x) { return id(x[0]); }).map(function (x) { return [id(x[0]), x[1], Number(x[2]) || 0, one(x[3], EXAMPLES), one(x[4], NEXT), x[5] === 'Yes' ? 'Yes' : 'No', '', src(x[7])]; }),
+    questions: r.questions.map(function (x) { return [x[0], id(x[1]), words ? hide(x[2]) : '', words ? hide(x[3]) : '', short(x[4]), short(x[5]), one(x[6], ['Yes', 'No']) || 'Check', src(x[7])]; }) };
 }
 
 function brief() {
